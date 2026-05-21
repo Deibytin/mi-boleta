@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #2563eb;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #1e3a8a;
+  --color-brand-900: #172554;
+  --color-brand-950: #0b1220;
+
+  --color-gold-50: #fff7ed;
+  --color-gold-100: #ffedd5;
+  --color-gold-200: #fed7aa;
+  --color-gold-300: #fdba74;
+  --color-gold-400: #fb923c;
+  --color-gold-500: #f97316;
+  --color-gold-600: #ea580c;
+  --color-gold-700: #c2410c;
+
+  --color-teal-50: #ecfdf5;
+  --color-teal-100: #d1fae5;
+  --color-teal-200: #a7f3d0;
+  --color-teal-300: #6ee7b7;
+  --color-teal-400: #34d399;
+  --color-teal-500: #10b981;
+  --color-teal-600: #059669;
+  --color-teal-700: #047857;
+
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+  --color-ink-950: #050816;
+
+  --shadow-glow: 0 1px 0 rgb(15 23 42 / 0.05), 0 18px 36px -28px rgb(37 99 235 / 0.45);
+  --shadow-card: 0 1px 1px rgb(15 23 42 / 0.04), 0 12px 28px -24px rgb(15 23 42 / 0.45);
+  --shadow-card-dark: 0 1px 1px rgb(0 0 0 / 0.35), 0 16px 32px -26px rgb(0 0 0 / 0.75);
+}
+
+:root {
+  --bg-app: #f6f7fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f9fafb;
+  --border-soft: #d8dee8;
+  --text-strong: #111827;
+  --text-muted: #667085;
+}
+
+.dark {
+  --bg-app: #0d1117;
+  --bg-surface: #161b22;
+  --bg-elevated: #1f2630;
+  --border-soft: #303947;
+  --text-strong: #f3f4f6;
+  --text-muted: #aeb7c4;
+}
+
+html,
+body {
+  background: var(--bg-app);
+  color: var(--text-strong);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image:
+    linear-gradient(rgb(17 24 39 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(17 24 39 / 0.045) 1px, transparent 1px);
+  background-attachment: fixed;
+  background-size: 32px 32px;
+}
+
+.dark body {
+  background-image:
+    linear-gradient(rgb(243 244 246 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 244 246 / 0.04) 1px, transparent 1px);
+}
+
+::selection {
+  background: rgb(37 99 235 / 0.24);
+  color: inherit;
+}
+
+@layer utilities {
+  .text-strong { color: var(--text-strong); }
+  .text-muted { color: var(--text-muted); }
+  .bg-app { background: var(--bg-app); }
+  .bg-surface { background: var(--bg-surface); }
+  .bg-elevated { background: var(--bg-elevated); }
+  .border-soft { border-color: var(--border-soft); }
+
+  .glass {
+    background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    border: 1px solid var(--border-soft);
+  }
+
+  .panel-sheen {
+    background-image:
+      linear-gradient(180deg, color-mix(in srgb, var(--bg-elevated) 100%, transparent), var(--bg-surface));
+  }
+
+  .ring-focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+  .ring-focus:focus-visible {
+    outline-color: var(--color-brand-500);
+  }
+
+  .ledger-panel {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--border-soft) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(180deg, var(--bg-surface), color-mix(in srgb, var(--bg-elevated) 70%, var(--bg-surface)));
+    background-size: 18px 100%, auto;
+  }
+
+  .scrollbar-clean {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-soft) transparent;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg-surface) 100%, transparent) 0%,
+      color-mix(in srgb, var(--border-soft) 100%, transparent) 50%,
+      color-mix(in srgb, var(--bg-surface) 100%, transparent) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in {
+    animation: fade-in-up 0.35s ease-out both;
+  }
+}
